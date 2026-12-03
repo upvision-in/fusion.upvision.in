@@ -8,5 +8,5 @@
 (function () {
   if (window.top === window.self) return;
   document.documentElement.style.display = 'none';
-  try { window.top.location = window.self.location.href; } catch (e) { }
+  try { window.top.location = window.self.location.href; } catch { /* a cross-origin parent blocks it: the page stays hidden */ }
 })();
